@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Delights 95 Cakes - Home</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffafc;
+    }
+    header {
+      background-color: #ff80b0;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to right, #ff80b0, #ffd5dc);
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 20px;
+    }
+    .cta {
+      background-color: #00b050;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .cta:hover {
+      background-color: #009046;
+    }
+    footer {
+      text-align: center;
+      background-color: #ff80b0;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>🎂 Sweet Delights 95 Cakes</h2>
+    <nav>
+      <a href="{% url 'index' %}">Home</a>
+      <a href="{% url 'order' %}">Order</a>
+      <a href="{% url 'login' %}">Login</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Welcome to Sweet Delights 95 Cakes</h1>
+    <p>Freshly baked, beautifully designed, and made with love 💕</p>
+    <a href="{% url 'order' %}"><button class="cta">Order Now</button></a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Sweet Delights 95 Cakes | Designed with ❤️</p>
+  </footer>
+</body>
+</html>

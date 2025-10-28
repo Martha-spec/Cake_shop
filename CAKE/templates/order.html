@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Delights Cake Shop</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0;
+      background-color: #ff6f91;
+      color: white;
+      font-size: 2em;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .cake-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .cake-card {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .cake-card:hover {
+      transform: scale(1.05);
+    }
+
+    .cake-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .cake-card h3 {
+      margin: 10px 0 5px 0;
+    }
+
+    .cake-card p {
+      margin: 0 0 10px 0;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .order-form {
+      background-color: #fff;
+      margin: 40px auto;
+      padding: 30px;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .order-form h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ff6f91;
+    }
+
+    .order-form label {
+      display: block;
+      margin: 10px 0 5px 0;
+      font-weight: bold;
+    }
+
+    .order-form input, 
+    .order-form select, 
+    .order-form textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+
+    .order-form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff6f91;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .order-form button:hover {
+      background-color: #ff3f70;
+    }
+
+    /* Logout Icon Styles */
+    .logout-icon {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .logout-icon a {
+      font-weight: bold;
+      text-decoration: none;
+      color: #ff3f70;
+      font-size: 1.2em;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .logout-icon a:hover {
+      transform: scale(1.2);
+      color: #ff1a4d;
+    }
+  </style>
+</head>
+<body>
+
+  <header>SWEET DELIGHTS CAKE FLAVOR SHOP</header>
+
+  <section class="cake-gallery">
+    <div class="cake-card">
+      <img src="{% static "images/chocolate cake.jpg" %}" alt="Chocolate Cake">
+      <h3>Chocolate Cake</h3>
+      <p>Shs150,000</p>
+    </div>
+    <div class="cake-card">
+      <img src="{% static "images/vanilla cakes.jpg" %}" alt="Vanilla Cake">
+      <h3>Vanilla Cake</h3>
+      <p>Shs55,000</p>
+    </div>
+    <div class="cake-card">
+      <img src="{% static "images/strawberry cake.jpg" %}" alt="Strawberry Cake">
+      <h3>Strawberry Cake</h3>
+      <p>Shs100,000</p>
+    </div>
+    <div class="cake-card">
+      <img src="{% static "images/Red velevet cake.jpg" %}" alt="Red Velvet Cake">
+      <h3>Red Velvet Cake</h3>
+      <p>Shs90,000</p>
+    </div>
+    <div class="cake-card">
+      <img src="{% static "images/lemon cake.jpg" %}" alt="Lemon Cake">
+      <h3>Lemon Cake</h3>
+      <p>Shs 60,000</p>
+    </div>
+    <!-- Add more cakes as needed -->
+  </section>
+
+  <section class="order-form">
+    <h2>PLACE YOUR ORDER</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Your email" required>
+
+      <label for="cake">Choose Cake</label>
+      <select id="cake" name="cake" required>
+        <option value="">--Select a cake--</option>
+        <option value="Chocolate Cake">Chocolate Cake</option>
+        <option value="Vanilla Cake">Vanilla Cake</option>
+        <option value="Strawberry Cake">Strawberry Cake</option>
+        <option value="Red Velvet Cake">Red Velvet Cake</option>
+        <option value="Lemon Cake">Lemon Cake</option>
+      </select>
+
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" name="quantity" min="1" placeholder="Number of cakes" required>
+
+      <label for="notes">Additional Notes</label>
+      <textarea id="notes" name="notes" placeholder="Any special instructions?" rows="4"></textarea>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <!-- Logout Icon -->
+  <div class="logout-icon">
+    <a href="index.html" title="Logout"> LOGOUT</a>
+  </div>
+
+</body>
+</html>
